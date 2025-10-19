@@ -16,6 +16,17 @@ public class Main {
                 System.out.println(car.getmodel());
             }
         }
+
+
+        System.out.println("cars older 4 years: ");
+        Car[] oldPorsche = getCarByMarkAndYearOperational(cars, "Porsche", 4);
+        for (Car car : oldPorsche) {
+            if (car != null) {
+                System.out.println(car.getmodel() + " year:" + car.getyear());
+            }
+}
+
+        
     }
     
     public static Car[] getCarByMark(Car[] cars, String brend) {
@@ -38,4 +49,31 @@ public class Main {
         
         return result;
     }
+
+    public static Car[] getCarByMarkAndYearOperational(Car[] cars, String brend, int years) {
+        int year_now = 2025;
+        
+        int count = 0;
+        for (Car car : cars) {
+            if (car.getmark().equals(brend) && (year_now - car.getyear()) > years) {
+                count++;
+            }
+        }
+        
+        Car[] result = new Car[count];
+        
+        int index = 0;
+        for (Car car : cars) {
+            if (car.getmark().equals(brend) && (year_now - car.getyear()) > years) {
+                result[index] = car;
+                index++;
+            }
+        }
+        
+        return result;
+    
+
+    }
+
+
 }
