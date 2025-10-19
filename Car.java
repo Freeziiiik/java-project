@@ -66,10 +66,10 @@ public class Car {
     }
 
 
-    public int getnumber(){
+    public String getnumber(){
         return number;
     }
-    public void setnumber(int number){
+    public void setnumber(String number){
         this.number = number;
     }
 
