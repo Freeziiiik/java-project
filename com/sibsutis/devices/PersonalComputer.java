@@ -1,5 +1,5 @@
 package com.sibsutis.devices;
-
+import java.util.Objects;
 
 public class PersonalComputer extends Device {
 
@@ -14,6 +14,20 @@ public class PersonalComputer extends Device {
     @Override
     public String getDeviceType() {
         return ("PersonalComputer");
+    }
+
+     @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        PersonalComputer that = (PersonalComputer) obj;
+        return Getid() == that.Getid() && Getprice() == that.Getprice() && Objects.equals(Getip(), that.Getip());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(Getid(), Getprice(), Getip());
     }
 
 }
