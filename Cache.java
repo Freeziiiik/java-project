@@ -8,11 +8,15 @@ public class Cache<T> {
         this.capacity = capacity;
         this.items = new LinkedList<>();
     }
-    
+
     public void add(T item) {
     if (items.size() >= capacity) {
         items.removeFirst();
     }
     items.addLast(item);
     }
+
+    public boolean remove(T item) {
+    return items.remove(item);
+}
 }
