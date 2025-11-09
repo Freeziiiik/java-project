@@ -33,4 +33,10 @@ public class Cache<T> {
     if (items.isEmpty()) return null;
     return items.getLast();
     }
+
+    public T getItemByIndex(int index) {
+    if (index < 0 || index >= items.size()) return null;
+    return items.get(index);
+    }
+    
 }
